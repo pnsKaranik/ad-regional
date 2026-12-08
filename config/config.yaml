@@ -1,0 +1,122 @@
+paths:                          # set these to your own folders
+  root: .                       # project folder; relative paths below are inside it
+  data: data                    # GEO data, one subfolder per accession (e.g. data/GSE147528)
+  results: results              # output folder, created if missing
+  samples: samples.csv          # sample sheet, relative to this file
+
+seed: 0
+
+cohort:                         # main analysis group
+  sex: [M]
+  diagnosis: [AD]               # AD = AD-type pathology, Braak II-VI (see the note column of samples.csv)
+  control_label: Control
+
+keys:
+  batch: sample_id              # one sequencing library = one batch for scVI
+  group: donor_id               # donor label used for pseudobulk
+  cv_group: person_id           # cross-validation groups: one person is never in both training and test
+
+regions:                        # full name -> short name
+  Prefrontal Cortex: PFC
+  Superior Frontal Gyrus: SFG
+  Entorhinal Cortex: EC
+
+comparisons:                    # first region vs second region (reference)
+  - {tag: PFC_vs_EC,  first: Prefrontal Cortex,      second: Entorhinal Cortex,      label: PFC vs EC}
+  - {tag: PFC_vs_SFG, first: Prefrontal Cortex,      second: Superior Frontal Gyrus, label: PFC vs SFG}
+  - {tag: SFG_vs_EC,  first: Superior Frontal Gyrus, second: Entorhinal Cortex,      label: SFG vs EC}
+
+datasets:                       # protocol as stated in GEO / the original publication
+  GSE147528: {protocol: "10x Chromium Single Cell 3' v2 (nuclei)", raw: true}
+  GSE138852: {protocol: "10x Chromium (nuclei; two donors pooled per library)", raw: false}
+  GSE129308: {protocol: "10x Chromium Single Cell 3' v2 or v3 (FACS-sorted single somas)", raw: false}
+  GSE157827: {protocol: "10x Chromium Single Cell 3' v3 (nuclei)", raw: false}
+  GSE174367: {protocol: "10x Chromium Single Cell 3' v3 (nuclei)", raw: false}
+
+qc:
+  raw_min_counts: 500           # only for datasets with raw: true (unfiltered droplets)
+  raw_min_genes: 300
+  min_genes_per_cell: 200       # standard lower bound
+  min_cells_per_gene: 3         # standard
+  max_genes_percentile: 98      # per-sample upper bound on detected genes (removes likely multiplets)
+  max_mito_pct: 10              # nuclei: 5-10 % is usual; 10 % because GSE129308 profiles whole somas
+  doublet_rate: 0.06            # expected doublet rate given to Scrublet
+  min_cells_per_sample: 100     # a library with fewer cells after QC is dropped
+  normalize_target_sum: 10000
+
+integration:
+  n_hvg: 2000                   # scVI is trained on batch-aware highly variable genes
+  hvg_flavor: seurat_v3
+  n_layers: 2
+  n_latent: 30
+  gene_likelihood: nb
+  max_epochs: null              # null = scvi-tools heuristic (depends on the number of cells), with early stopping
+  n_pcs: 30
+  n_neighbors: 15
+  leiden_resolution: 1.0
+
+annotation:
+  marker_resource: PanglaoDB
+  marker_organs: [Brain]
+  min_markers: 3
+
+de:
+  wilcoxon_padj: 0.001          # nucleus-level Wilcoxon is exploratory, so the thresholds are strict
+  wilcoxon_lfc: 1.5
+  pseudobulk_fdr: 0.05          # donor-level confirmation
+
+ml:
+  subsample: 20000
+  n_splits: 5
+  shap_top: 20
+  n_perm: 200                   # label permutations (smallest possible p = 1/201)
+  perm_n_features: 2000         # label-free feature set used for the permutation test
+  xgb_params: {eval_metric: logloss, tree_method: hist, random_state: 0, device: cuda}
+
+enrichment:
+  library: GO_Biological_Process_2021
+  fdr: 0.05
+
+watch_genes: [HNRNPU, CCNH, SCN1B, CBLN2]
+
+donor_level:                    # pseudobulk DESeq2 and region x diagnosis interaction
+  min_nuclei_per_unit: 20       # a donor x region x cell-class unit needs at least this many nuclei
+  min_units_per_region: 3
+  min_gene_count: 10            # a gene is tested if it has at least this many counts in enough units
+  class_markers:                # canonical markers used to give every Leiden cluster a broad cell class
+    Excitatory neurons: [SLC17A7, SATB2, CAMK2A, RBFOX3]
+    Inhibitory neurons: [GAD1, GAD2, SLC32A1, SLC6A1]
+    Astrocytes: [AQP4, GFAP, SLC1A2, ALDH1L1]
+    Oligodendrocytes: [MBP, PLP1, MOBP, MOG]
+    OPCs: [PDGFRA, VCAN, OLIG1]
+    Microglia: [CSF1R, P2RY12, CX3CR1, DOCK8]
+
+seaad:                          # PFC versus EC within the same donors (SEA-AD pseudobulk counts)
+  dir: data/SEA-AD              # folder with C3_pseudobulk.csv.gz, C3_units.csv, C3_pseudobulk_by_cell_type.csv.gz
+  tag: PFC_vs_EC
+  first: Prefrontal Cortex
+  second: Entorhinal Cortex
+  ad_label: AD
+  control_label: control
+  class_rules:                  # SEA-AD supertype name -> broad cell class (regular expressions)
+    - {name: Excitatory neurons, pattern: '^L\d|^EC IT|^Sub-CA1'}
+    - {name: Inhibitory neurons, pattern: '^(Lamp5|Pax6|Pvalb|Sncg|Sst|Vip|Chandelier)'}
+    - {name: Astrocytes, pattern: '^Astro'}
+    - {name: Oligodendrocytes, pattern: '^Oligo'}
+    - {name: OPCs, pattern: '^OPC'}
+    - {name: Microglia, pattern: 'Micro|Immune|PVM'}
+
+figures:
+  top_genes: 30                 # genes per heat map
+  volcano_labels: 5             # labelled genes per direction
+  volcano_order: [PFC_vs_SFG, PFC_vs_EC, SFG_vs_EC]
+  upset_order: [SFG_vs_EC, PFC_vs_SFG, PFC_vs_EC]
+  upset_labels: {SFG_vs_EC: SFG_vs_Entorhinal, PFC_vs_SFG: Prefrontal_vs_SFG, PFC_vs_EC: Prefrontal_vs_Entorhinal}
+  heatmap_titles: {PFC_vs_EC: PC vs EC, PFC_vs_SFG: PC vs SFG, SFG_vs_EC: SFG vs EC}
+  key_genes: [CBLN2, NRGN, SCN1B, CCNH, HNRNPU]
+  scatter_colors: {shared-regional: '#9aa0a6', ambiguous: '#e59f3c', AD-specific: '#a83232'}
+  category_colors: {AD-specific: '#9B3B74', shared-regional: '#357F84', ambiguous: '#B8862B'}
+  shap_panel_edges: [0.0, 0.333, 0.667, 0.961]   # left edge of each SHAP panel and of the colour bar, as a fraction of the image width
+  shap_panel_order: [2, 0, 1]
+  shap_title_band: 0.045
+  shap_titles: [Prefrontal Cortex vs Entorhinal Cortex, Prefrontal Cortex vs Superior Frontal Gyrus, Superior Frontal Gyrus vs Entorhinal Cortex]

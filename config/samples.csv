@@ -1,0 +1,59 @@
+dataset,donor_id,person_id,region,sex,diagnosis,age,braak,pmi_hours,cdr,note
+GSE147528,EC1,GSE147528_P1,Entorhinal Cortex,M,Control,50,Braak 0,13,0,
+GSE147528,EC2,GSE147528_P2,Entorhinal Cortex,M,Control,60,Braak 0,12,0.5,
+GSE147528,EC3,GSE147528_P3,Entorhinal Cortex,M,Control,71,Braak 0,12,0,
+GSE147528,EC4,GSE147528_P4,Entorhinal Cortex,M,AD,72,Braak II,15,0,"AD-type tau pathology, Braak II (early stage; not end-stage AD)"
+GSE147528,EC5,GSE147528_P5,Entorhinal Cortex,M,AD,77,Braak II,4.9,0.5,"AD-type tau pathology, Braak II (early stage; not end-stage AD)"
+GSE147528,EC6,GSE147528_P6,Entorhinal Cortex,M,AD,87,Braak II,30,2,"AD-type tau pathology, Braak II (early stage; not end-stage AD)"
+GSE147528,EC7,GSE147528_P7,Entorhinal Cortex,M,AD,91,Braak II,50,0,"AD-type tau pathology, Braak II (early stage; not end-stage AD)"
+GSE147528,EC8,GSE147528_P8,Entorhinal Cortex,M,AD,72,Braak VI,6.9,3,
+GSE147528,EC9,GSE147528_P9,Entorhinal Cortex,M,AD,82,Braak VI,6.7,3,
+GSE147528,EC10,GSE147528_P10,Entorhinal Cortex,M,AD,82,Braak VI,9,3,
+GSE147528,SFG1,GSE147528_P1,Superior Frontal Gyrus,M,Control,50,Braak 0,13,0,
+GSE147528,SFG2,GSE147528_P2,Superior Frontal Gyrus,M,Control,60,Braak 0,12,0.5,
+GSE147528,SFG3,GSE147528_P3,Superior Frontal Gyrus,M,Control,71,Braak 0,12,0,
+GSE147528,SFG4,GSE147528_P4,Superior Frontal Gyrus,M,AD,72,Braak II,15,0,"AD-type tau pathology, Braak II (early stage; not end-stage AD)"
+GSE147528,SFG5,GSE147528_P5,Superior Frontal Gyrus,M,AD,77,Braak II,4.9,0.5,"AD-type tau pathology, Braak II (early stage; not end-stage AD)"
+GSE147528,SFG6,GSE147528_P6,Superior Frontal Gyrus,M,AD,87,Braak II,30,2,"AD-type tau pathology, Braak II (early stage; not end-stage AD)"
+GSE147528,SFG7,GSE147528_P7,Superior Frontal Gyrus,M,AD,91,Braak II,50,0,"AD-type tau pathology, Braak II (early stage; not end-stage AD)"
+GSE147528,SFG8,GSE147528_P8,Superior Frontal Gyrus,M,AD,72,Braak VI,6.9,3,
+GSE147528,SFG9,GSE147528_P9,Superior Frontal Gyrus,M,AD,82,Braak VI,6.7,3,
+GSE147528,SFG10,GSE147528_P10,Superior Frontal Gyrus,M,AD,82,Braak VI,9,3,
+GSE138852,AD1_AD2,GSE138852_AD1_AD2,Entorhinal Cortex,M,AD,87.4,Braak VI,9.0,,library pools two male donors; age and PMI are the mean of the two (91 and 83.8 y; both Braak VI)
+GSE138852,AD5_AD6,GSE138852_AD5_AD6,Entorhinal Cortex,M,AD,73.8,Braak VI,19.75,,library pools two male donors; age and PMI are the mean of the two (73 and 74.6 y; both Braak VI)
+GSE138852,AD7_AD8,GSE138852_AD7_AD8,Entorhinal Cortex,M,AD,86.6,Braak V,13.5,,library pools two male donors; age and PMI are the mean of the two (89.4 y Braak VI and 83.8 y Braak V; lower stage listed)
+GSE138852,Ct3_Ct4,GSE138852_Ct3_Ct4,Entorhinal Cortex,M,Control,74.1,,44.25,,library pools two male donors; age and PMI are the mean of the two (72.6 and 75.6 y)
+GSE138852,Ct5_Ct6,GSE138852_Ct5_Ct6,Entorhinal Cortex,M,Control,80.1,,40.25,,library pools two male donors; age and PMI are the mean of the two (77.5 and 82.7 y)
+GSE138852,Ct7_Ct8,GSE138852_Ct7_Ct8,Entorhinal Cortex,M,Control,87.75,,36.0,,library pools two male donors; age and PMI are the mean of the two (90.8 and 84.7 y)
+GSE129308,3,GSE129308_3,Prefrontal Cortex,M,AD,81,Braak VI,16.0,,single somas; AT8 and MAP2 fractions
+GSE129308,4,GSE129308_4,Prefrontal Cortex,M,AD,57,Braak VI,14.0,,single somas; AT8 and MAP2 fractions
+GSE129308,8,GSE129308_8,Prefrontal Cortex,M,AD,62,Braak VI,11.0,,single somas; AT8 and MAP2 fractions
+GSE129308,Control-1,GSE129308_Control-1,Prefrontal Cortex,M,Control,61,,19.5,,single somas; MAP2 fraction; NIH-AA score A0B1C0
+GSE129308,Control-3,GSE129308_Control-3,Prefrontal Cortex,M,Control,87,,9.3,,single somas; MAP2 fraction; NIH-AA score A0B1C0
+GSE129308,Control-5,GSE129308_Control-5,Prefrontal Cortex,M,Control,72,,16.4,,single somas; MAP2 fraction; NIH-AA score A0B1C0
+GSE129308,Control-6,GSE129308_Control-6,Prefrontal Cortex,M,Control,66,,11.25,,single somas; MAP2 fraction; NIH-AA score A0B1C0
+GSE129308,Control-8,GSE129308_Control-8,Prefrontal Cortex,M,Control,71,,24.9,,single somas; MAP2 fraction; NIH-AA score A0B0C0
+GSE157827,AD1,GSE157827_AD1,Prefrontal Cortex,M,AD,69,Braak VI,7.75,,
+GSE157827,AD2,GSE157827_AD2,Prefrontal Cortex,M,AD,71,Braak VI,14,,
+GSE157827,AD5,GSE157827_AD5,Prefrontal Cortex,M,AD,85,Braak IV,58,,
+GSE157827,AD6,GSE157827_AD6,Prefrontal Cortex,M,AD,62,Braak VI,24.5,,
+GSE157827,AD8,GSE157827_AD8,Prefrontal Cortex,M,AD,69,Braak V,12,,
+GSE157827,AD10,GSE157827_AD10,Prefrontal Cortex,M,AD,95,Braak IV,27,,
+GSE157827,AD20,GSE157827_AD20,Prefrontal Cortex,M,AD,84,Braak V,13.75,,
+GSE157827,AD21,GSE157827_AD21,Prefrontal Cortex,M,AD,63,Braak VI,21.25,,
+GSE157827,NC3,GSE157827_NC3,Prefrontal Cortex,M,Control,93,Braak II,34.5,,
+GSE157827,NC7,GSE157827_NC7,Prefrontal Cortex,M,Control,90,Braak II,5.5,,
+GSE157827,NC11,GSE157827_NC11,Prefrontal Cortex,M,Control,87,Braak II,24,,
+GSE157827,NC12,GSE157827_NC12,Prefrontal Cortex,M,Control,85,Braak II,30.5,,
+GSE157827,NC16,GSE157827_NC16,Prefrontal Cortex,M,Control,89,Braak II,54.5,,
+GSE157827,NC17,GSE157827_NC17,Prefrontal Cortex,M,Control,78,Braak II,51.5,,
+GSE174367,Sample-22,GSE174367_Sample-22,Prefrontal Cortex,M,AD,86,Braak VI,4.47,,
+GSE174367,Sample-27,GSE174367_Sample-27,Prefrontal Cortex,M,AD,81,Braak VI,2.87,,
+GSE174367,Sample-33,GSE174367_Sample-33,Prefrontal Cortex,M,AD,80,Braak V,3.75,,
+GSE174367,Sample-46,GSE174367_Sample-46,Prefrontal Cortex,M,AD,90,Braak V,4.23,,
+GSE174367,Sample-47,GSE174367_Sample-47,Prefrontal Cortex,M,AD,90,Braak V,5.0,,
+GSE174367,Sample-100,GSE174367_Sample-100,Prefrontal Cortex,M,Control,79,Braak II,,,
+GSE174367,Sample-52,GSE174367_Sample-52,Prefrontal Cortex,M,Control,83,Braak II,1.8,,
+GSE174367,Sample-58,GSE174367_Sample-58,Prefrontal Cortex,M,Control,90,Braak II,4.0,,
+GSE174367,Sample-82,GSE174367_Sample-82,Prefrontal Cortex,M,Control,79,,5.0,,
+GSE174367,Sample-96,GSE174367_Sample-96,Prefrontal Cortex,M,Control,79,Braak 0,7.0,,
